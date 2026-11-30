@@ -1,0 +1,61 @@
+{
+  "name": "tilima-local",
+  "displayName": "Тили",
+  "appId": "732b2c6c-5ad2-4485-a19b-aec02386d5f3",
+  "homepage": "index.html",
+  "version": "3.2.0",
+  "navigationBarStatus": "hidden",
+  "orientation": "all",
+  "colorScheme": "dark",
+  "backgroundColor": "#090705",
+  "tintColor": "#ff9b45",
+  "webServerEnabled": true,
+  "alwaysInSafeArea": false,
+  "iOS_disableTextInteraction": true,
+  "iOS_disableSwipeBackGesture": true,
+  "iOS_scrollbar": {
+    "hide": true
+  },
+  "files": [
+    {
+      "name": "index.html",
+      "path": "index.html"
+    },
+    {
+      "name": "local-voice.js",
+      "path": "local-voice.js"
+    },
+    {
+      "name": "personality.js",
+      "path": "personality.js"
+    },
+    {
+      "name": "chat.js",
+      "path": "chat.js"
+    },
+    {
+      "name": "vosk.js",
+      "path": "vosk.js"
+    },
+    {
+      "name": "ru-small.tar.gz",
+      "path": "ru-small.tar.gz"
+    },
+    {
+      "name": "grammar.json",
+      "path": "grammar.json"
+    },
+    {
+      "name": "VOSK-LICENSE.txt",
+      "path": "VOSK-LICENSE.txt"
+    },
+    {
+      "name": "TRACKING-LICENSE.txt",
+      "path": "TRACKING-LICENSE.txt"
+    },
+    {
+      "name": "NOTICE.txt",
+      "path": "NOTICE.txt"
+    }
+  ]
+}
