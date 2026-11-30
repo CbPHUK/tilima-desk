@@ -4,7 +4,7 @@
 
 **Без подписки и платного API.** Ответы написаны заранее: генеративной нейросети и свободного ответа на любой вопрос здесь нет. Распознавание голоса выполняет локальная модель Vosk, звук не отправляется на сервер.
 
-[⬇ Скачать TILIMA.zip для iPhone](https://github.com/CbPHUK/tilima-desk/releases/latest/download/TILIMA.zip)
+[⬇ iPhone: TILIMA.zip](https://github.com/CbPHUK/tilima-desk/releases/latest/download/TILIMA.zip) · [⬇ Android: TILIMA-Android.zip](https://github.com/CbPHUK/tilima-desk/releases/latest/download/TILIMA-Android.zip)
 
 **Репозиторий приватный.** Ссылки GitHub доступны только людям с доступом к репозиторию. Остальным можно передать TILIMA.zip для iPhone или TILIMA-Android.zip напрямую. Публичного сайта нет.
 
