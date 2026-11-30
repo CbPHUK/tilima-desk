@@ -77,8 +77,9 @@ for command in commands:
  grammar.add(command)
  for wake in ['тили']:grammar.add(wake+' '+command)
 (out/'grammar.json').write_text(json.dumps(sorted(grammar),ensure_ascii=False))
-names=['index.html','local-voice.js','personality.js','chat.js','vosk.js','ru-small.tar.gz','grammar.json','VOSK-LICENSE.txt','TRACKING-LICENSE.txt','NOTICE.txt']
-manifest={'name':'tilima-local','displayName':'Тили','appId':'732b2c6c-5ad2-4485-a19b-aec02386d5f3','homepage':'index.html','version':'3.2.0','navigationBarStatus':'hidden','orientation':'all','colorScheme':'dark','backgroundColor':'#090705','tintColor':'#ff9b45','webServerEnabled':True,'alwaysInSafeArea':False,'iOS_disableTextInteraction':True,'iOS_disableSwipeBackGesture':True,'iOS_scrollbar':{'hide':True},'files':[{'name':n,'path':n} for n in names]}
+shutil.copy(repo/'README.md',out/'INSTALL-RU.md')
+names=['INSTALL-RU.md','index.html','local-voice.js','personality.js','chat.js','vosk.js','ru-small.tar.gz','grammar.json','VOSK-LICENSE.txt','TRACKING-LICENSE.txt','NOTICE.txt']
+manifest={'name':'tilima-local','displayName':'Тили','appId':'732b2c6c-5ad2-4485-a19b-aec02386d5f3','homepage':'index.html','version':'3.2.1','navigationBarStatus':'hidden','orientation':'all','colorScheme':'dark','backgroundColor':'#090705','tintColor':'#ff9b45','webServerEnabled':True,'alwaysInSafeArea':False,'iOS_disableTextInteraction':False,'iOS_disableSwipeBackGesture':True,'iOS_scrollbar':{'hide':True},'files':[{'name':n,'path':n} for n in names]}
 (out/'app.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
 with zipfile.ZipFile(repo/'build/TILIMA.zip','w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
  for n in names+['app.json']:z.write(out/n,n)

@@ -3,7 +3,7 @@
   "displayName": "Тили",
   "appId": "732b2c6c-5ad2-4485-a19b-aec02386d5f3",
   "homepage": "index.html",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "navigationBarStatus": "hidden",
   "orientation": "all",
   "colorScheme": "dark",
@@ -11,12 +11,16 @@
   "tintColor": "#ff9b45",
   "webServerEnabled": true,
   "alwaysInSafeArea": false,
-  "iOS_disableTextInteraction": true,
+  "iOS_disableTextInteraction": false,
   "iOS_disableSwipeBackGesture": true,
   "iOS_scrollbar": {
     "hide": true
   },
   "files": [
+    {
+      "name": "INSTALL-RU.md",
+      "path": "INSTALL-RU.md"
+    },
     {
       "name": "index.html",
       "path": "index.html"
