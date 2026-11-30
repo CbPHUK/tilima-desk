@@ -18,6 +18,18 @@
   },
   "files": [
     {
+      "name": "SECURITY.md",
+      "path": "SECURITY.md"
+    },
+    {
+      "name": "THIRD_PARTY.md",
+      "path": "THIRD_PARTY.md"
+    },
+    {
+      "name": "LICENSE",
+      "path": "LICENSE"
+    },
+    {
       "name": "INSTALL-RU.md",
       "path": "INSTALL-RU.md"
     },
