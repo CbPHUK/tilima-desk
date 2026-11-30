@@ -5,7 +5,6 @@ function chatReply(intent){let text,mood=intent.mood;
  else if(intent.dynamic==='coin')text=Math.random()<.5?'Выпал орёл!':'Выпала решка!';
  else if(intent.dynamic==='dice')text='Кубик показал '+(1+Math.floor(Math.random()*6))+'.';
  else if(intent.dynamic==='date')text='Сегодня '+new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})+'.';
- else if(intent.dynamic==='vision'){text=camera.active?(camera.seeing?'Вижу лицо перед камерой и смотрю в его сторону. Личность по лицу я не узнаю.':'Камера включена, но лицо пока не нашёл. Попробуй подойти ближе или добавить света.'):'Сейчас камера выключена. Включи её в меню, и попробуем посмотреть друг на друга.';mood=camera.active&&camera.seeing?'happy':'curious'}
  else if(intent.dynamic==='hearing')text=voice.active?'Слышу! Разобрал твоё обращение. Говори одну фразу, а потом делай короткую паузу.':'Сейчас микрофон выключен. Я прочитал твою фразу из поля команд.';
  else if(intent.dynamic==='quiet'){prefs.voiceReplies=false;savePrefs();if('speechSynthesis'in window)speechSynthesis.cancel();localVoice.speaking=false;text='Хорошо. Буду отвечать текстом и глазками. Чтобы вернуть голос, скажи: Тили, говори.'}
  else if(intent.dynamic==='speak'){prefs.voiceReplies=true;savePrefs();text='Вот и мой голос. Я снова на связи!'}

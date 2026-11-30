@@ -11,5 +11,5 @@ assert.equal(p.match('Тили, как дела, пожалуйста?').id,'how
 assert.equal(p.match('Тили, таймер на пять минут'),null);
 assert.equal(p.match('Тили, сколько осталось'),null);
 assert.equal(p.match('Тили, неизвестный вопрос о будущем'),null);
-assert.equal(p.match('Тили, ты меня видишь').id,'vision');
+assert.equal(p.match('Тили, ты меня видишь'),null);
 console.log(`${p.intents.length} тем, ${phrases.size} уникальных фраз: разбор и отсутствие повторных ответов OK`);

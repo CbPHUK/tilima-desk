@@ -4,6 +4,7 @@ web=(repo/'docs');h=(web/'index.html').read_text()
 meta='<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">'
 h=h.replace('</head>',meta+'</head>')
 h=h.replace('</body>','''<script>if((location.protocol==='https:'||['127.0.0.1','localhost'].includes(location.hostname))&&'serviceWorker'in navigator&&!window.__minipRuntime){navigator.serviceWorker.register('./sw.js').then(async r=>{await navigator.serviceWorker.ready;toast('Файлы сохранены для работы без сети')}).catch(()=>toast('Не удалось сохранить офлайн-копию. Для повторного открытия понадобится интернет.'))}</script></body>''')
+h=secure_html(h)
 (web/'index.html').write_text(h)
 for size in [192,512]:
  rows=[]

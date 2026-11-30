@@ -2,12 +2,13 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const vm=require('node:vm'),fs=require('node:fs');
 const source=fs.readFileSync(__dirname+'/app.js','utf8');
+const escSource=source.split('\n')[1].replace('const $=s=>document.querySelector(s), ', 'const ').replace(/;$/, ';globalThis.esc=esc;');
 const functions=['weatherView','bindCitySearch','citySearchQuery'].map(name=>source.split('\n').find(line=>line.startsWith('function '+name+'('))).join('\n');
 test('City search survives a weather refresh and corrects reported spelling',async()=>{
  const nodes={},state={page:'weather',citySearchGeneration:0,prefs:{city:'spb'},CITIES:{spb:{name:'Петербург'}},weatherCache:{},weatherBusy:new Set(),weatherError:{},validWeather:()=>false,esc:s=>s,toast:()=>{},savePrefs:()=>{},glance:()=>{},loadWeather:()=>{},$ : id=>nodes[id]};
  const body={querySelectorAll:()=>[],set innerHTML(value){for(const id of ['weather-city-form','weather-city-input','weather-city-results','weather-details','weather-city-search','weather-refresh'])nodes['#'+id]={value:'',textContent:'',innerHTML:''}}};state.body=body;
  let resolve,requested;state.json=url=>{requested=url;return new Promise(r=>resolve=r)};
- vm.createContext(state);vm.runInContext(functions,state);state.weatherView();
+ vm.createContext(state);vm.runInContext(escSource+functions,state);state.weatherView();
  const form=nodes['#weather-city-form'],input=nodes['#weather-city-input'];input.value='калиненград';
  const pending=form.onsubmit({preventDefault(){}});assert.match(decodeURIComponent(requested),/name=Калининград/);
  state.weatherView();assert.equal(nodes['#weather-city-form'],form);assert.equal(input.value,'калиненград');
@@ -15,5 +16,8 @@ test('City search survives a weather refresh and corrects reported spelling',asy
  assert.match(nodes['#weather-city-results'].innerHTML,/Калининградская область/);
  nodes['#weather-city-results'].onclick({target:{closest:()=>({dataset:{foundCity:'0'}})}});
  assert.equal(state.prefs.customCity.name,'Калининград');assert.equal(state.prefs.customCity.lat,54.70639);
+ state.CITIES[state.prefs.city].name='<img src=x onerror=alert(1)>';state.weatherView();
+ assert.ok(!nodes['#weather-details'].innerHTML.includes('<img'));
+ assert.match(nodes['#weather-details'].innerHTML,/&lt;img/);
  assert.equal(state.citySearchQuery(' г. Казань '),'Казань');
 });

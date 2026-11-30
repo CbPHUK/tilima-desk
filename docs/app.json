@@ -3,7 +3,7 @@
   "displayName": "Тили",
   "appId": "732b2c6c-5ad2-4485-a19b-aec02386d5f3",
   "homepage": "index.html",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "navigationBarStatus": "hidden",
   "orientation": "all",
   "colorScheme": "dark",
@@ -52,10 +52,6 @@
     {
       "name": "VOSK-LICENSE.txt",
       "path": "VOSK-LICENSE.txt"
-    },
-    {
-      "name": "TRACKING-LICENSE.txt",
-      "path": "TRACKING-LICENSE.txt"
     },
     {
       "name": "NOTICE.txt",

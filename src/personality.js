@@ -28,7 +28,6 @@
  {id:'coin',mood:'curious',phrases:['брось монетку','подбрось монетку','орел или решка','монетка'],dynamic:'coin'},
  {id:'dice',mood:'curious',phrases:['брось кубик','подбрось кубик','кубик','кинь кубик'],dynamic:'dice'},
  {id:'date',mood:'calm',phrases:['какое сегодня число','какой сегодня день','какая сегодня дата','сегодняшняя дата'],dynamic:'date'},
- {id:'vision',mood:'curious',phrases:['ты меня видишь','видишь меня','ты видишь мое лицо','ты следишь за мной'],dynamic:'vision'},
  {id:'hearing',mood:'curious',phrases:['ты меня слышишь','слышишь меня','ты слушаешь','ты меня понимаешь'],dynamic:'hearing'},
  {id:'quiet',mood:'wink',phrases:['помолчи','тихо','побудь тихо','не говори','выключи голосовые ответы'],dynamic:'quiet'},
  {id:'speak',mood:'happy',phrases:['говори','отвечай голосом','включи голосовые ответы','можешь говорить'],dynamic:'speak'},

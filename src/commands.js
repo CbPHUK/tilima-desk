@@ -16,7 +16,6 @@
   if(/погод|температур/.test(s)){const city=/северодвин/.test(s)?'sever':/липец/.test(s)?'lipetsk':/москв/.test(s)?'moscow':/петербург|питер|спб/.test(s)?'spb':null;return{type:'weather',city}};
   if(/доллар|курс/.test(s))return{type:'fx'};
   if(/который час|сколько времени|время/.test(s))return{type:'time'};
-  if(/камер|смотри на меня|видишь меня/.test(s))return{type:'camera'};
   if(/потанцуй|танцуй|танец/.test(s))return{type:'emotion',mood:'dance'};
   if(/улыбнись|радуйся/.test(s))return{type:'emotion',mood:'happy'};
   if(/спи|спать/.test(s))return{type:'emotion',mood:'sleep'};

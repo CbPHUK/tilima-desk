@@ -145,6 +145,10 @@
 
         if (buf) {
           offset = offset || 0;
+          // TILIMA security patch: reject partial UUID writes (GHSA-w5hq-g745-h8pq).
+          if (!Number.isInteger(offset) || offset < 0 || offset + 16 > buf.length) {
+            throw new RangeError('UUID output buffer is too small or offset is invalid');
+          }
 
           for (let i = 0; i < 16; ++i) {
             buf[offset + i] = bytes[i];
@@ -401,6 +405,10 @@
 
       if (buf) {
         offset = offset || 0;
+          // TILIMA security patch: reject partial UUID writes (GHSA-w5hq-g745-h8pq).
+          if (!Number.isInteger(offset) || offset < 0 || offset + 16 > buf.length) {
+            throw new RangeError('UUID output buffer is too small or offset is invalid');
+          }
 
         for (let i = 0; i < 16; ++i) {
           buf[offset + i] = rnds[i];
